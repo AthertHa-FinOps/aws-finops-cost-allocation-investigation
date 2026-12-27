@@ -9,7 +9,7 @@ python -m unittest discover -s demo/tests -v
 
 Open `demo/output/index.html` in a browser. The report includes service totals, resource-level allocation exceptions and the results of a simulated tag-control replay. A machine-readable copy is at `demo/output/analysis.json`. Use `--output <directory>` to choose another location.
 
-The sample ledger reconstructs the published scenario totals with five fictional resources; it is not an export of the original Athena data. The analysis checks that billed amounts reconcile to allocated plus unallocated amounts, that exceptions reconcile to the gap and that resource-level amounts agree with total usage. It uses integer cents and SQLite SQL. Blank tag values count as missing. The denominator is Usage line items for January 2026, so invoices, tax, credits and other line item types are outside scope.
+The sample ledger reconstructs the published scenario totals with six fictional resources; it is not an export of the original Athena data. The analysis checks that billed amounts reconcile to allocated plus unallocated amounts, that exceptions reconcile to the gap and that resource-level amounts agree with total usage. It uses integer cents and SQLite SQL. Blank tag values count as missing. The denominator is Usage line items for January 2026, so invoices, tax, credits and other line item types are outside scope.
 
 The event replay exercises the three historical prototype defects locally:
 

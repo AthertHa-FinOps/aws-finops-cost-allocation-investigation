@@ -2,7 +2,7 @@
 
 *Full technical report. For the five-minute version, see the [portfolio summary](https://github.com/AthertHa-FinOps/finops-cost-allocation-gap-summary).*
 
-> Historical investigation retained for reference. The captured screenshots, scenario figures and original deployment findings belong to the January 2026 sandbox. Historical resource identifiers remain in the evidence; no current AWS resource state has been verified. The [offline implementation](../demo/README.md) is a later synthetic replay; no AWS redeployment occurred.
+> Historical investigation retained for reference. The captured screenshots, scenario figures and original deployment findings belong to the January 2026 sandbox. Historical resource identifiers remain in the evidence; no current AWS resource state has been verified. The [offline implementation](../demo/README.md) is a later synthetic replay; no AWS redeployment occurred. The title retains the historical whole-number wording; $55 / $315 rounds to 17.5% (82.5% allocation coverage).
 >
 > Current AWS documentation describes [tagging general-purpose S3 buckets at creation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-create-tag.html) and [Tag Policy enforcement for supported resource types](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_supported-resources-enforcement.html). The older report's absolute statements about these capabilities should be read in that historical context. The exact historical S3 event shape was not captured and remains unverified against live events.
 

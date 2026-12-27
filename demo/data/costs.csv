@@ -3,4 +3,5 @@ demo-account,EC2,ec2-demo-web,2026-01-01,Usage,180.00,prod,web,engineering
 demo-account,EC2,ec2-demo-unknown,2026-01-01,Usage,40.00,,,
 demo-account,RDS,rds-demo-db,2026-01-01,Usage,60.00,prod,web,engineering
 demo-account,S3,s3-demo-logs,2026-01-01,Usage,20.00,prod,web,operations
-demo-account,S3,s3-demo-temp,2026-01-01,Usage,15.00,dev,,
+demo-account,S3,s3-demo-temp,2026-01-01,Usage,8.00,,web,operations
+demo-account,S3,s3-demo-archive,2026-01-01,Usage,7.00,,web,operations

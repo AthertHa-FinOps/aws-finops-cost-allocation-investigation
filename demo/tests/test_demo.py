@@ -38,7 +38,10 @@ class CostTests(unittest.TestCase):
         self.assertEqual(data["annualised_gap_cents"], 66000)
         self.assertEqual({r["service"]: r["unallocated_cents"] for r in data["service_totals"]},
                          {"EC2": 4000, "RDS": 0, "S3": 1500})
-        self.assertEqual(len(data["exceptions"]), 2)
+        self.assertEqual(len(data["exceptions"]), 3)
+        self.assertEqual(sorted(r["cents"] for r in data["exceptions"] if r["service"] == "S3"), [700, 800])
+        self.assertTrue(all(not r["environment"] and r["project"] and r["owner"]
+                            for r in data["exceptions"] if r["service"] == "S3"))
 
     def test_period_without_data(self):
         data = reconcile(month="2026-02")
@@ -121,6 +124,12 @@ class ControlTests(unittest.TestCase):
         self.assertEqual(self.replay.event(event("CreateBucket", {"bucketName":"b"}, ident="02"))["action"], "manual_review")
         self.assertEqual(self.replay.event(event("RunInstances", {}, region="us-west-2"))["action"], "coverage_gap")
         self.assertEqual(self.replay.event(event("RunInstances", {}, region="us-east-1", errorCode="Denied"))["action"], "ignored")
+
+    def test_unsupported_out_of_region(self):
+        self.assertEqual(self.replay.event(event("DeleteBucket", {}, region="us-west-2"))["action"], "ignored")
+
+    def test_malformed_ec2_spec(self):
+        self.assertEqual(self.replay.event(event("RunInstances", {"tagSpecificationSet":{"wrong":[]}}))["action"], "manual_review")
 
     def test_wrong_event_source(self):
         wrong = event("RunInstances", {})

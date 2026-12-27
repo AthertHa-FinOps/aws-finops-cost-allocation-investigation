@@ -32,13 +32,13 @@ def tag_values(value, key="key", field="value"):
 def ec2_tags(params):
     tags = {}
     instance_spec_seen = False
-    specs = mapping(params.get("tagSpecificationSet", {})).get("items", [])
+    specs = mapping(params["tagSpecificationSet"])["items"] if "tagSpecificationSet" in params else []
     for spec in items(specs):
         if spec.get("resourceType") == "instance":
             if instance_spec_seen:
                 raise ValueError("Duplicate instance tag specification")
             instance_spec_seen = True
-            tags = tag_values(mapping(spec.get("tags", {})).get("items", []))
+            tags = tag_values(mapping(spec["tags"])["items"])
     return tags
 
 def s3_tags(params):
@@ -82,8 +82,6 @@ class Replay:
         if event_key in self.seen:
             return self.result(event_id, region, "", "duplicate")
         self.seen.add(event_key)
-        if region not in self.regions:
-            return self.result(event_id, region, "", "coverage_gap", reason="No simulated regional rule")
         if detail.get("errorCode"):
             return self.result(event_id, region, "", "ignored", reason="Unsuccessful API call")
         expected = {"RunInstances": "aws.ec2", "CreateBucket": "aws.s3", "PutBucketTagging": "aws.s3"}
@@ -91,6 +89,8 @@ class Replay:
             envelope.get("source") != expected.get(event) or event not in expected or
             detail.get("eventSource") != expected[event][4:] + ".amazonaws.com"):
             return self.result(event_id, region, "", "ignored", reason="Unsupported event")
+        if region not in self.regions:
+            return self.result(event_id, region, "", "coverage_gap", reason="No simulated regional rule")
         resource = ""
         try:
             params = mapping(detail["requestParameters"])
