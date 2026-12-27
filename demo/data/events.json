@@ -1,0 +1,160 @@
+{
+  "configured_regions": [
+    "us-east-1",
+    "us-east-2"
+  ],
+  "events": [
+    {
+      "source": "aws.ec2",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-1",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "RunInstances",
+        "eventTime": "2026-01-01T00:00:00Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "tagSpecificationSet": {
+            "items": [
+              {
+                "resourceType": "instance",
+                "tags": {
+                  "items": [
+                    {
+                      "key": "Name",
+                      "value": "demo"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "source": "aws.s3",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-2",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "CreateBucket",
+        "eventTime": "2026-01-01T00:00:00Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "bucketName": "s3-demo-complete"
+        }
+      }
+    },
+    {
+      "source": "aws.s3",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-3",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketTagging",
+        "eventTime": "2026-01-01T00:00:30Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "bucketName": "s3-demo-complete",
+          "Tagging": {
+            "TagSet": {
+              "Tag": [
+                {
+                  "Key": "Environment",
+                  "Value": "prod"
+                },
+                {
+                  "Key": "Project",
+                  "Value": "web"
+                },
+                {
+                  "Key": "Owner",
+                  "Value": "engineering"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "aws.s3",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-4",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "CreateBucket",
+        "eventTime": "2026-01-01T00:00:00Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "bucketName": "s3-demo-never-tagged"
+        }
+      }
+    },
+    {
+      "source": "aws.s3",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-5",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketTagging",
+        "eventTime": "2026-01-01T00:00:45Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "bucketName": "s3-demo-partial",
+          "Tagging": {
+            "TagSet": {
+              "Tag": {
+                "Key": "Environment",
+                "Value": "prod"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "aws.ec2",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-6",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "RunInstances",
+        "eventTime": "2026-01-01T00:00:00Z",
+        "awsRegion": "us-west-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {}
+      }
+    },
+    {
+      "source": "aws.s3",
+      "detail-type": "AWS API Call via CloudTrail",
+      "detail": {
+        "eventID": "synthetic-7",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketTagging",
+        "eventTime": "2026-01-01T00:01:00Z",
+        "awsRegion": "us-east-2",
+        "recipientAccountId": "demo-account",
+        "requestParameters": {
+          "bucketName": "s3-demo-unreadable"
+        }
+      }
+    }
+  ],
+  "sweep_at": "2026-01-01T00:10:00Z",
+  "observed_bucket_tags": [
+    {
+      "account": "demo-account",
+      "region": "us-east-2",
+      "bucket": "s3-demo-never-tagged",
+      "tags": {}
+    }
+  ]
+}
