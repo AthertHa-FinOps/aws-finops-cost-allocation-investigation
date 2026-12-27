@@ -23,9 +23,9 @@ p{margin:8px 0 12px}.muted{color:var(--muted);font-size:14px}.banner{background:
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.card{background:white;border:1px solid var(--line);border-radius:10px;padding:18px}
 .stat b{display:block;font-size:27px;letter-spacing:-.5px}.stat span{font-size:13px;color:var(--muted)}.card{margin-bottom:18px}
 .bar-row{display:grid;grid-template-columns:45px 1fr 60px;gap:12px;align-items:center;margin:12px 0;font-size:13px}.bar-bg{height:12px;display:flex;background:#edf1f5;overflow:hidden;border-radius:4px}.allocated{background:#2c8b80}.gap{background:#d39543}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{background:#f2f6f9;color:var(--muted)}td.num,th.num{text-align:right;white-space:nowrap}.warn{color:#855105;font-weight:600}.good{color:#266a4d;font-weight:600}
+.table-wrap{overflow:auto}.table-wrap:focus{outline:3px solid #d39543;outline-offset:2px}.scroll-hint{display:none}table{width:100%;min-width:470px;border-collapse:collapse;font-size:13px;text-align:left}#exceptions table{min-width:550px}#controls table{min-width:790px}td,th{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}th{background:#f2f6f9;color:var(--muted)}td.num,th.num{text-align:right;white-space:nowrap}.warn{color:#855105;font-weight:600}.good{color:#266a4d;font-weight:600}
 footer{font-size:12px;color:var(--muted)}a:focus{outline:3px solid #d39543;outline-offset:2px}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}main{padding:20px}.stat,.card{padding:14px}h1{font-size:25px}}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}main{padding:20px}.stat,.card{padding:14px}h1{font-size:25px}.scroll-hint{display:block;color:var(--muted);font-size:13px;margin:8px 0}}
 """
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -75,11 +75,11 @@ def report(data, events):
 <div class="banner">Synthetic costs and simulated events only. No AWS calls, cloud deployment, billed savings or real notifications.</div>
 <div class="stats">{stats}</div>
 <section class="card" id="allocation"><h2>Service reconciliation</h2><p class="muted">Allocation coverage by service</p>{bars}
-<div class="table-wrap"><table><thead><tr><th>Service</th><th class="num">Scenario spend</th><th class="num">Allocated</th><th class="num">Unallocated</th></tr></thead><tbody>{service_rows}</tbody></table></div>
+<p class="scroll-hint">Scroll table horizontally to see all amounts.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Service totals"><table><thead><tr><th>Service</th><th class="num">Scenario spend</th><th class="num">Allocated</th><th class="num">Unallocated</th></tr></thead><tbody>{service_rows}</tbody></table></div>
 <p class="muted">If this month's gap repeats for 12 months: {money(data["annualised_gap_cents"])} unattributed spend (illustrative annualisation).</p></section>
-<section class="card" id="exceptions"><h2>Allocation exceptions</h2><div class="table-wrap"><table><thead><tr><th>Resource (fictional)</th><th>Service</th><th>Missing tags</th><th class="num">Unallocated</th></tr></thead><tbody>{exception_rows}</tbody></table></div></section>
+<section class="card" id="exceptions"><h2>Allocation exceptions</h2><p class="scroll-hint">Scroll table horizontally for missing tags and amounts.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Resource exception details"><table><thead><tr><th>Resource (fictional)</th><th>Service</th><th>Missing tags</th><th class="num">Unallocated</th></tr></thead><tbody>{exception_rows}</tbody></table></div></section>
 <section class="card" id="controls"><h2>Simulated detection control</h2><p class="muted">Five-minute grace period for S3 bucket creation, then a simulated tag-state sweep. Coverage gaps and unreadable events are flagged for review.</p>
-<div class="table-wrap"><table><thead><tr><th>Event</th><th>Region</th><th>Resource</th><th>Outcome</th><th>Details</th></tr></thead><tbody>{event_rows}</tbody></table></div></section>
+<p class="scroll-hint">Scroll table horizontally for outcomes and details.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Simulated event outcomes"><table><thead><tr><th>Event</th><th>Region</th><th>Resource</th><th>Outcome</th><th>Details</th></tr></thead><tbody>{event_rows}</tbody></table></div></section>
 <footer>Offline portfolio sample · No database or source updates · Alerts shown here are mock results</footer></main></body></html>"""
 
 def main():

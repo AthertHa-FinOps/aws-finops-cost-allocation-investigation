@@ -145,6 +145,8 @@ class ReportTests(unittest.TestCase):
             self.assertIn(value, html)
         self.assertNotIn("<script>", html)
         self.assertIn("default-src 'none'", html)
+        self.assertEqual(html.count('tabindex="0" role="region"'), 3)
+        self.assertIn("min-width:470px", html)
 
     def test_cli_and_input_integrity(self):
         paths = (DATA, DEMO / "data" / "events.json")
