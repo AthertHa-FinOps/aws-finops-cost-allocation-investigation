@@ -1,0 +1,41 @@
+name: Offline portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and report tests
+        run: python3 -m unittest discover -s demo/tests -v
+      - name: Generate sample report
+        run: python3 demo/run.py --output "$RUNNER_TEMP/finops-report"
+      - name: Render report in preinstalled Chrome
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          mkdir -p "$RUNNER_TEMP/finops-browser"
+          "$chrome" --headless=new --disable-dev-shm-usage --disable-background-networking --no-first-run --user-data-dir="$RUNNER_TEMP/finops-chrome" --dump-dom "file://$RUNNER_TEMP/finops-report/index.html" > "$RUNNER_TEMP/finops-browser/report.html"
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import os
+          dom = (Path(os.environ["RUNNER_TEMP"]) / "finops-browser" / "report.html").read_text()
+          for value in ("$315.00", "$55.00", "17.5%", "Coverage Gap", "Mock Alert", "Manual Review"):
+              assert value in dom, value
+          print("PASS: Chrome rendered all expected control totals and outcomes")
+          PYTEST
+          "$chrome" --headless=new --disable-dev-shm-usage --disable-background-networking --no-first-run --user-data-dir="$RUNNER_TEMP/finops-chrome" --window-size=1440,1850 --screenshot="$RUNNER_TEMP/finops-browser/report.png" "file://$RUNNER_TEMP/finops-report/index.html"
+          "$chrome" --headless=new --disable-dev-shm-usage --disable-background-networking --no-first-run --user-data-dir="$RUNNER_TEMP/finops-chrome" --window-size=430,2450 --screenshot="$RUNNER_TEMP/finops-browser/mobile.png" "file://$RUNNER_TEMP/finops-report/index.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-report-screenshots
+          path: ${{ runner.temp }}/finops-browser/*.png
+          retention-days: 1
+          if-no-files-found: error
+      - name: Confirm source files unchanged
+        run: git diff --exit-code
